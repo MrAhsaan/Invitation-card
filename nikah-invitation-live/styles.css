@@ -1,0 +1,142 @@
+:root{--sage:#8FA382;--cream:#F6F2EA;--gold:#C8A97E;--forest:#2C352D;--blush:#E6C2BF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 1.15rem/1.6 'Cormorant Garamond',serif;background:var(--cream);color:var(--forest);text-align:center}
+body.locked{overflow:hidden}
+.script{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.25}
+h1{font-size:clamp(2.8rem,13vw,4.5rem);margin:12px 0}h2{font-size:2.5rem;margin-bottom:20px}
+main{max-width:520px;margin:auto}section{padding:48px 20px}
+#gate{position:fixed;inset:0;z-index:10;transition:visibility 0s 1.6s}
+.curtain{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.6s ease-in-out;
+ background:repeating-linear-gradient(90deg,#f6f2ea 0 22px,#e5dac6 38px,#f6f2ea 54px);border-bottom:8px solid var(--gold)}
+.left{left:0}.right{right:0}
+.gate-ui{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:20px;transition:opacity .4s}
+.gate-ui .names{font-size:3rem}
+#gate.open{visibility:hidden}#gate.open .left{transform:translateX(-100%)}#gate.open .right{transform:translateX(100%)}#gate.open .gate-ui{opacity:0}
+.btn{display:inline-block;background:var(--forest);color:var(--cream);border:1px solid var(--gold);border-radius:30px;padding:12px 28px;font:inherit;text-decoration:none;cursor:pointer}
+.link{background:none;border:0;font:inherit;text-decoration:underline;color:inherit}
+.courtyard{min-height:100vh;padding:56px 20px 0;display:flex;flex-direction:column;align-items:center;
+ background:radial-gradient(circle at 0 0,var(--sage) 0 60px,transparent 61px),radial-gradient(circle at 100% 0,var(--blush) 0 70px,transparent 71px),linear-gradient(var(--cream) 60%,#dfe5d6)}
+.fountain{margin-top:auto;padding:40px 0;display:flex;flex-direction:column;align-items:center}
+.fountain i{display:block;height:26px;border-radius:0 0 50% 50%;background:var(--sage);border-top:4px solid var(--gold);margin-top:18px}
+.fountain i:nth-child(1){width:60px}.fountain i:nth-child(2){width:120px}.fountain i:nth-child(3){width:220px}
+.scratch{position:relative;width:280px;height:250px;margin:0 auto 20px;clip-path:path('M140 245C60 185 5 135 5 75C5 35 37 8 72 8C103 8 128 26 140 52C152 26 177 8 208 8C243 8 275 35 275 75C275 135 220 185 140 245Z')}
+.scratch strong{display:grid;place-items:center;height:100%;background:#fff;font-size:2.2rem}
+canvas{position:absolute;inset:0;touch-action:none;transition:opacity .6s}canvas.done{opacity:0;pointer-events:none}
+.card{background:#fffdf8;border:2px solid var(--gold);outline:6px double var(--sage);outline-offset:4px;border-radius:50% 50% 16px 16px/110px 110px 16px 16px;padding:60px 22px 28px;margin-bottom:34px}
+.card h3{font-size:2.6rem}
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#count div{background:var(--sage);border-radius:40px 40px 8px 8px;padding:16px 0 8px}
+#count b{display:block;font-size:1.9rem}
+#sound{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:11;width:50px;height:50px;border-radius:50%;background:var(--forest);color:var(--cream);border:2px solid var(--gold);font-size:1.4rem}
+#sound.off{opacity:.55;text-decoration:line-through}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#track figure{flex:0 0 100%;scroll-snap-align:center;padding:14px}
+#track figure>*{width:100%;aspect-ratio:3/4;object-fit:cover;border:8px solid var(--sage);outline:3px solid var(--gold);border-radius:46% 46% 18px 18px/24% 24% 18px 18px}
+#track div{display:grid;place-items:center;background:var(--blush)}
+.nav{display:flex;justify-content:space-between;align-items:center}
+#dots i{display:inline-block;width:10px;height:10px;margin:4px;border-radius:50%;background:var(--gold);opacity:.4}#dots i.on{opacity:1}
+form{display:grid;gap:14px}fieldset{border:0;display:grid;gap:8px}
+input:not([type=radio],[type=checkbox]),textarea{width:100%;padding:12px;border:1px solid var(--sage);border-radius:12px;font:inherit;background:#fff}
+.fall{position:fixed;top:-40px;z-index:9;pointer-events:none;font-size:1.6rem;animation:fall 4s ease-in forwards}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(400deg)}}
+@media(prefers-reduced-motion:reduce){.fall{display:none}}
+
+
+/* Royal emerald and gold theme */
+:root{--sage:#2f6655;--cream:#F7F0E3;--gold:#D4AF72;--forest:#123D32;--blush:#D98C94}
+body{background:var(--forest) url(art/jaali.svg);color:var(--cream)}
+h1,h2,.gate-ui .names{color:#f0d49a;text-shadow:0 0 18px #d4af7266}
+main{overflow:hidden}
+section{position:relative;border-top:3px double var(--gold)}
+section:nth-of-type(even){background:var(--cream) url(art/jaali.svg);color:var(--forest)}
+section:nth-of-type(even) h2{color:var(--forest);text-shadow:none}
+.curtain{width:50%;background:url(art/door.svg) center/100% 100%;border:0;transition:transform 2s ease-in-out;backface-visibility:hidden}
+#gate{perspective:1200px;transition:visibility 0s 2s}
+.left{transform-origin:left}.right{transform-origin:right}
+#gate.open .left{transform:rotateY(-100deg)}#gate.open .right{transform:rotateY(100deg)}
+.gate-ui{background:radial-gradient(ellipse 75% 45%,#0b2820f2 55%,transparent)}
+.seal{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:700 1.8rem serif;color:var(--forest);background:radial-gradient(#f3dca4,#a9803f);animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 36px 8px #d4af72aa}}
+.courtyard{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:90px 24px 0;background:radial-gradient(circle at 50% 30%,#2f6655,transparent 70%)}
+.garland{position:absolute;top:0;left:0;width:100%}
+.lamp{position:absolute;top:0;width:44px;transform-origin:top;animation:swing 3s ease-in-out infinite alternate}
+.lamp.l{left:8px}.lamp.r{right:8px;animation-delay:-1.5s}
+@keyframes swing{from{rotate:-6deg}to{rotate:6deg}}
+.urdu{font-family:'Noto Nastaliq Urdu',serif;line-height:2.4}
+.garden{display:block;width:100%;margin-top:auto;background:linear-gradient(transparent,#f7f0e3 45%)}
+.card{background:var(--cream);color:var(--forest);outline-color:var(--gold);box-shadow:0 14px 30px #0006}
+.btn{background:linear-gradient(120deg,#a9803f,#f3dca4,#a9803f);color:var(--forest);font-weight:700}
+#count div{background:var(--forest);color:#f0d49a;border:2px solid var(--gold)}
+#track div{background:var(--blush)}
+.petal{width:13px;height:18px;border-radius:80% 0;background:var(--blush);animation-duration:7s}
+
+/* Envelope opening */
+#gate{background:none;transition:visibility 0s 2.4s;perspective:1000px}
+.flap{position:absolute;inset:0;background:#f4ead8 url(art/jaali.svg);transition:transform 1.4s ease-in-out .7s}
+.flap.l{clip-path:polygon(0 0,50% 50%,0 100%);filter:brightness(.96)}
+.flap.r{clip-path:polygon(100% 0,50% 50%,100% 100%);filter:brightness(.96)}
+.flap.b{clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.flap.t{clip-path:polygon(0 0,100% 0,50% 52%);background-color:#fbf4e6;transform-origin:top;transition-delay:0s}
+.glow{position:absolute;inset:0;background:radial-gradient(circle,#ffe7a8,transparent 60%);opacity:0;transition:opacity .8s;pointer-events:none}
+#gate.open .glow{opacity:1}#gate.open .t{transform:rotateX(110deg)}
+#gate.open .l{transform:translateX(-60%)}#gate.open .r{transform:translateX(60%)}#gate.open .b{transform:translateY(60%)}
+#gate.open{animation:fade .6s 1.8s forwards}@keyframes fade{to{opacity:0}}
+#gate .gate-ui{background:none;color:#6b5130;justify-content:space-between;padding:12vh 20px 8vh}
+#gate .names{color:#8a6a3a;text-shadow:none;font-size:2.4rem}
+button.seal{border:4px double #fff3cf;cursor:pointer}
+.scene{width:100%;max-width:420px;margin:auto auto 20px;filter:drop-shadow(0 12px 24px #0004)}
+#tiles{display:flex;justify-content:center;gap:10px;margin-bottom:20px}
+#tiles div{position:relative;width:100px;height:120px;border-radius:50px 50px 12px 12px;overflow:hidden;background:#fffaf0;color:#6b5130;display:grid;place-items:center;border:1px solid var(--gold)}
+/* Timeline */
+#events{position:relative}
+#events::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--gold)}
+.card{position:relative;opacity:0;translate:0 50px;transition:opacity .8s,translate .8s}
+.card.in{opacity:1;translate:0}
+.spark{position:fixed;z-index:12;width:7px;height:7px;background:#e8c36a;rotate:45deg;pointer-events:none;animation:spark .7s forwards}
+@keyframes spark{to{translate:var(--x) var(--y);opacity:0;scale:.2}}
+#theme{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:11;width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);background:#fffaf0;font-size:1.3rem}
+/* Themes (emerald is the base) */
+[data-theme=ivory],[data-theme=rose]{--forest:#5c452a;--cream:#fdf8ee;--sage:#b8934e;--gold:#c9a45c}
+[data-theme=rose]{--forest:#6e2f42;--cream:#fdeeee;--sage:#c9838f}
+:is([data-theme=ivory],[data-theme=rose]) :is(body,section,.courtyard){background-color:var(--cream);color:var(--forest)}
+:is([data-theme=ivory],[data-theme=rose]) :is(h1,h2){color:var(--forest);text-shadow:none}
+:is([data-theme=ivory],[data-theme=rose]) .courtyard{background-image:radial-gradient(circle at 50% 30%,#fff,transparent 70%)}
+@media(prefers-reduced-motion:reduce){.card{opacity:1;translate:0}.spark{display:none}}
+
+/* Garden theme from the couple artwork */
+[data-theme=ivory]{--cream:#fefbf4;--forest:#4a5232;--sage:#7d8a55;--gold:#bfa46a;--blush:#e3a9ad}
+[data-theme=ivory] :is(body,section,.courtyard){background:var(--cream)}
+.courtyard,[data-theme] .courtyard{background:#fefbf4;color:#4a5232;padding:0 0 20px;min-height:0}
+.courtyard h1,.courtyard h2,[data-theme] .courtyard :is(h1,h2){color:#4a5232;text-shadow:none}
+.courtyard h2{font:700 2.1rem 'Cormorant Garamond',serif;text-transform:uppercase;margin:8px 0 0}
+.courtyard [data-c=bismillah]{margin-top:18px}
+.art{display:block;width:100%}
+.top{animation:sway 6s ease-in-out infinite alternate;transform-origin:top}@keyframes sway{to{scale:1.035}}
+.couple{-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)}
+main{position:relative;background:#fefbf4}
+main::before,main::after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:18px;background:url(art/border.jpg) repeat-y;background-size:100%;pointer-events:none}
+main::before{left:0}main::after{right:0;scale:-1 1}
+.fly{position:absolute;top:30%;left:12%;font-size:1.3rem;animation:fly 7s ease-in-out infinite alternate}
+.fly.two{left:80%;top:45%;animation-delay:-3s}
+@keyframes fly{50%{translate:30px -40px;rotate:20deg}to{translate:-10px -70px;rotate:-15deg}}
+.flap{background-color:#fefbf4}
+@media(prefers-reduced-motion:reduce){.top,.fly{animation:none}}
+
+.courtyard [data-c=bismillah]{font-size:1.6rem;margin:10px 20px}
+
+/* Couple rises in after the envelope opens, then floats gently */
+body.locked .couple { opacity: 0; }
+body:not(.locked) .couple {
+  animation: arrive 2s 1.6s ease-out both,
+             breathe 6s 3.6s ease-in-out infinite alternate;
+}
+@keyframes arrive { from { opacity: 0; translate: 0 40px; scale: .94; } }
+@keyframes breathe { to { translate: 0 -8px; scale: 1.025; } }
+
+/* Names fade in after the couple */
+body:not(.locked) .courtyard h1 { animation: arrive 1.5s 2.6s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.locked) :is(.couple, .courtyard h1) { animation: none; }
+}
