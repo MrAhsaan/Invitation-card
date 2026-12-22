@@ -1,0 +1,14 @@
+/* Embossed envelope, bold names, moving couple */
+.flap{background:#f4ead6 url(art/emboss.svg) center/cover}
+.flap.t{background-color:#f8efdd}
+.flap svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#cdb27c;stroke-width:3;filter:drop-shadow(0 0 8px #8a6a3a88)}
+.flap svg polygon{vector-effect:non-scaling-stroke}
+#gate .gate-ui .names{position:absolute;top:5vh;left:0;right:0;font-size:clamp(2.4rem,11vw,3.4rem);-webkit-text-stroke:1.2px currentColor;color:#7a5520;text-shadow:0 1px 0 #fff,0 2px 8px #fff}
+#gate button.seal{position:absolute;top:50%;left:50%;translate:-50% -50%;width:140px;height:140px;border:0;border-radius:50%;background:url(art/seal.svg) center/contain;font:700 2.2rem 'Cormorant Garamond',serif;color:#6e4f1d;text-shadow:0 1px 0 #fff3d2;animation:pulse 1.8s ease-in-out infinite alternate}
+@keyframes pulse{to{scale:1.07;filter:drop-shadow(0 0 18px #e8c36a)}}
+#gate .gate-ui>div{margin-top:auto;font-weight:700;background:#fbf4e6dd;border-radius:20px;padding:6px 16px}
+.twinkle{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px #f0c96a;animation:twinkle 2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes twinkle{from{opacity:0;scale:.3}to{opacity:1}}
+.courtyard h1{-webkit-text-stroke:1px currentColor}
+.walk{display:block;width:100%;aspect-ratio:10/9;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+@media(prefers-reduced-motion:reduce){#gate button.seal,.twinkle{animation:none!important}}
